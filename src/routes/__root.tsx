@@ -12,6 +12,24 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const themeInitScript = `
+(() => {
+  try {
+    const stored = localStorage.getItem("shankar-shakti-theme");
+    const mode = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const resolved = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+    document.documentElement.classList.toggle("dark", resolved === "dark");
+    document.documentElement.dataset.theme = mode;
+    document.documentElement.dataset.resolvedTheme = resolved;
+  } catch {
+    document.documentElement.classList.add("dark");
+    document.documentElement.dataset.theme = "system";
+    document.documentElement.dataset.resolvedTheme = "dark";
+  }
+})();
+`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -84,18 +102,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Shankar Shakti Engineering & Metal Industries Pvt. Ltd. supplies heavy-duty jaw crushers and complete crushing plants to quarries, mines and aggregate producers across Nepal.",
       },
       { name: "author", content: "Shankar Shakti Engineering & Metal Industries Pvt. Ltd." },
-      { property: "og:title", content: "Shankar Shakti Engineering — Jaw Crushers & Crushing Plants, Nepal" },
+      {
+        property: "og:title",
+        content: "Shankar Shakti Engineering — Jaw Crushers & Crushing Plants, Nepal",
+      },
       {
         property: "og:description",
-        content: "Shankar Shakti Engineering & Metal Industries Pvt. Ltd. supplies heavy-duty jaw crushers and complete crushing plants to quarries, mines and aggregate producers across Nepal.",
+        content:
+          "Shankar Shakti Engineering & Metal Industries Pvt. Ltd. supplies heavy-duty jaw crushers and complete crushing plants to quarries, mines and aggregate producers across Nepal.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Shankar Shakti" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Shankar Shakti Engineering — Jaw Crushers & Crushing Plants, Nepal" },
-      { name: "twitter:description", content: "Shankar Shakti Engineering & Metal Industries Pvt. Ltd. supplies heavy-duty jaw crushers and complete crushing plants to quarries, mines and aggregate producers across Nepal." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/638e08ec-de10-4d6b-bf8a-7216e1b28398" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/638e08ec-de10-4d6b-bf8a-7216e1b28398" },
+      {
+        name: "twitter:title",
+        content: "Shankar Shakti Engineering — Jaw Crushers & Crushing Plants, Nepal",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Shankar Shakti Engineering & Metal Industries Pvt. Ltd. supplies heavy-duty jaw crushers and complete crushing plants to quarries, mines and aggregate producers across Nepal.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/638e08ec-de10-4d6b-bf8a-7216e1b28398",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/638e08ec-de10-4d6b-bf8a-7216e1b28398",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -115,8 +152,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <HeadContent />
       </head>
       <body>
