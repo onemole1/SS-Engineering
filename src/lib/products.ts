@@ -14,6 +14,8 @@ import filterPressAsset from "@/assets/products/filterpress.webp";
 import vibratoryScreenAsset from "@/assets/products/vibratory-screen.webp";
 import vibratoryFeederAsset from "@/assets/products/vibratory-feeder.webp";
 import grizzlyFeederAsset from "@/assets/products/grizzly-feeder.webp";
+import concreteBatchMixPlantAsset from "@/assets/products/concretes-batch-mix-plant.webp";
+import asphaltDrumMixPlantAsset from "@/assets/products/asphalt-drum-mix-plant.webp";
 
 export type Product = {
   slug: string;
@@ -32,7 +34,9 @@ export type ProductCategory =
   | "Impactors"
   | "Washing System"
   | "Screens"
-  | "Feeders";
+  | "Feeders"
+  | "Concrete Batching Solutions"
+  | "Asphalt Drum Mix Plant";
 
 export const categories: ProductCategory[] = [
   "Crusher",
@@ -40,6 +44,8 @@ export const categories: ProductCategory[] = [
   "Washing System",
   "Screens",
   "Feeders",
+  "Concrete Batching Solutions",
+  "Asphalt Drum Mix Plant",
 ];
 
 export const products: Product[] = [
@@ -87,10 +93,11 @@ export const products: Product[] = [
     ],
     specs: [
       { label: "Series", value: "JC Series (Oil Lubricated)" },
-      { label: "Duty", value: "Primary crushing, hard & abrasive rock" },
-      { label: "Jaw Plate", value: "High-percentage manganese steel" },
-      { label: "Shaft", value: "Alloy steel on self-aligning roller bearings" },
-      { label: "Protection", value: "Automatic overload safety device" },
+      { label: "Models", value: "JC 1609 – JC 4842" },
+      { label: "Feed Opening", value: "400×225 – 1200×1050 mm" },
+      { label: "Capacity", value: "13 – 310 TPH" },
+      { label: "Motor Power", value: "30 – 150 HP" },
+      { label: "Machine RPM", value: "220 – 390" },
     ],
     applications: ["Granite", "Basalt", "Iron Ore", "Slag"],
   },
@@ -111,10 +118,11 @@ export const products: Product[] = [
     ],
     specs: [
       { label: "Models", value: "HC 2000 / HC 3000" },
-      { label: "Max Feed Size", value: "180 mm (7.0\") – 200 mm (7.8\")" },
-      { label: "Bearing", value: "Hydrodynamic high-alloy bronze" },
-      { label: "CSS Control", value: "Hydraulic (optional automatic)" },
-      { label: "Duty", value: "Secondary / Tertiary" },
+      { label: "Max Feed Size", value: '180 mm (7.0") – 200 mm (7.8")' },
+      { label: "Capacity", value: "95 – 380 TPH" },
+      { label: "CSS Range", value: '10 – 45 mm (0.4" – 1.8")' },
+      { label: "Motor Power", value: "200 – 300 HP" },
+      { label: "Weight", value: "14 – 20 Ton" },
     ],
     applications: ["Aggregate", "Sand & Gravel", "Mining"],
   },
@@ -135,10 +143,12 @@ export const products: Product[] = [
     ],
     specs: [
       { label: "Models", value: "GC 2015 / GC 2020 / GC 2050" },
-      { label: "Feed Opening", value: "180 – 230 mm (7.0\" – 9.0\")" },
-      { label: "Max Feed Size", value: "150 – 200 mm (5.9\" – 7.8\")" },
-      { label: "Lubrication", value: "Automatic oil + air cooler" },
-      { label: "Drive", value: "Spiral bevel gear" },
+      { label: "Feed Opening", value: '180 – 230 mm (7.0" – 9.0")' },
+      { label: "Max Feed Size", value: '150 – 200 mm (5.9" – 7.8")' },
+      { label: "Capacity", value: "80 – 240 TPH" },
+      { label: "CSS Range", value: '19 – 38 mm (0.7" – 1.49")' },
+      { label: "Motor Power", value: "150 – 250 HP" },
+      { label: "Weight", value: "14.5 – 16.3 Ton" },
     ],
     applications: ["Mining", "Hard Rock Aggregate", "Iron Ore"],
   },
@@ -161,10 +171,11 @@ export const products: Product[] = [
     ],
     specs: [
       { label: "Models", value: "VSI-60 to VSI-360 D" },
-      { label: "Output", value: "Manufactured Sand (M-Sand)" },
+      { label: "Max Feed Size", value: "32 – 55 mm" },
+      { label: "Output", value: "0 – 5 mm manufactured sand" },
+      { label: "Capacity", value: "25 – 160 TPH" },
+      { label: "Motor Power", value: "100 – 300 HP / twin drive options" },
       { label: "Chamber", value: "Rock-on-Rock (autogenous)" },
-      { label: "Drive", value: "Single or Twin (D models)" },
-      { label: "Lubrication", value: "Grease" },
     ],
     applications: ["M-Sand", "RMC Plants", "Concrete Blocks"],
   },
@@ -184,11 +195,12 @@ export const products: Product[] = [
       "Quick-balance rotor",
     ],
     specs: [
-      { label: "Models", value: "VSI-60 to VSI-360 D" },
+      { label: "Models", value: "VSI-120 A / VSI-150 A / VSI-180 AX" },
+      { label: "Max Feed Size", value: "40 mm" },
+      { label: "Throughput", value: "120 – 180 TPH" },
+      { label: "Motor Power", value: "200 – 300 HP" },
       { label: "Output", value: "Cubical shaped aggregate" },
       { label: "Chamber", value: "Rock-on-Anvil" },
-      { label: "Drive", value: "Single or Twin (D models)" },
-      { label: "Duty", value: "Tertiary shaping" },
     ],
     applications: ["Asphalt Mix", "Ready Mix Concrete", "Railway Ballast"],
   },
@@ -245,19 +257,23 @@ export const products: Product[] = [
     category: "Washing System",
     image: powerwashAsset,
     description:
-      "Power Wash D-series hydrocyclone with integrated dewatering screen — a complete washing solution for silica and manufactured sand. Rubber-lined wear areas, walkway and access ladder, low maintenance and quick assembly make it the backbone of any modern washing plant.",
+      "Power Wash D-series hydrocyclone with integrated dewatering screen — a complete washing solution for quarry dust, crushed fines, silica sand, recycled material and manufactured sand. The system separates silts and clays from washed sand, recovers fine material down to 75µm and reduces residual water after dewatering.",
     highlights: [
       "Low maintenance — no moving parts in cyclone",
       "All wear areas rubber lined",
       "Integrated dewatering screen",
+      "Maximum material recovery up to 75µm / 200 mesh",
+      "Dewatered product with 10–15% residual moisture",
       "Walkway and access ladder as standard",
       "Quick assembly time",
     ],
     specs: [
       { label: "Models", value: "D-50 / D-100 / D-150 / D-200 / D-300" },
       { label: "Capacity", value: "25 – 300 TPH" },
-      { label: "Wear Protection", value: "Rubber lined" },
-      { label: "Duty", value: "Fine sand recovery & dewatering" },
+      { label: "Cyclone Size", value: "250 – 500 mm" },
+      { label: "Slurry Pump", value: "11 – 37 kW" },
+      { label: "Screen Area", value: "1200×1500 – 3300×2100 mm" },
+      { label: "Weight", value: "4.5 – 10 Ton" },
     ],
     applications: ["Silica Sand", "M-Sand", "Slurry Dewatering"],
   },
@@ -280,8 +296,10 @@ export const products: Product[] = [
     specs: [
       { label: "Model", value: "SBC 75" },
       { label: "Capacity", value: "45 – 60 TPH" },
-      { label: "Products", value: "1 sand grade" },
-      { label: "Screens", value: "Polyurethane" },
+      { label: "Wheel Diameter", value: "2.27 m" },
+      { label: "Water Tank", value: "4500 liters" },
+      { label: "Motor Power", value: "5.5 kW / 7 HP" },
+      { label: "Screen Area", value: "900×1800 mm" },
     ],
     applications: ["M-Sand Washing", "River Sand", "Silica"],
   },
@@ -303,8 +321,10 @@ export const products: Product[] = [
     specs: [
       { label: "Models", value: "DBC 100 / DBC 150 / DBC 200" },
       { label: "Capacity", value: "60 – 160 TPH" },
-      { label: "Products", value: "2 sand grades" },
-      { label: "Screens", value: "Polyurethane" },
+      { label: "Wheel Diameter", value: "2.5 – 3.1 m" },
+      { label: "Water Tank", value: "5000 – 8000 liters" },
+      { label: "Motor Power", value: "7.5 – 9.3 kW" },
+      { label: "Screen Area", value: "1200×2150 – 1800×2500 mm" },
     ],
     applications: ["Concrete Sand", "Plaster Sand", "M-Sand"],
   },
@@ -318,16 +338,19 @@ export const products: Product[] = [
       "Power Recycler RC-series thickener for dewatering wash-plant slurry and recovering process water. Optimum separation of slurry with flocculent addition reduces sludge outlet volume, which in turn reduces settling pond size and land footprint.",
     highlights: [
       "Central-drive rake mechanism",
-      "Recovers a high fraction of process water",
-      "Flocculent dosing compatible",
+      "Recovers approximately 85–90% process water",
+      "Automatic flocculent dosing compatible",
       "Reduces settling pond size",
       "Steel tank options up to 12 m diameter",
+      "Elevated tank for safer cone and slurry-pump access",
     ],
     specs: [
       { label: "Models", value: "RC-60 / RC-80 / RC-10 / RC-12" },
       { label: "Tank Diameter", value: "6 – 12 m" },
       { label: "Side Wall Depth", value: "3 m" },
-      { label: "Drive", value: "Central geared" },
+      { label: "Tank Volume", value: "80 – 200 m³" },
+      { label: "Capacity", value: "8 – 35 Ton" },
+      { label: "Total Power", value: "20 – 30 HP" },
     ],
     applications: ["Wash-plant water recovery", "Mineral Processing"],
   },
@@ -338,18 +361,20 @@ export const products: Product[] = [
     category: "Washing System",
     image: filterPressAsset,
     description:
-      "Chamber filter press for sludge management — dewaters thickener underflow into a dry, stackable cake that eliminates slurry ponds and frees valuable land. Available in 48\"×48\" and 60\"×60\" recess sizes.",
+      'Chamber filter press for sludge management — dewaters thickener underflow into a dry, stackable cake that eliminates slurry ponds and frees valuable land. Available in 48"×48" and 60"×60" recess sizes.',
     highlights: [
       "Produces stackable filter cake — no slurry ponds",
       "Hydraulic closing with automatic plate shifter",
       "Polypropylene chambers and filter cloths",
-      "48\"×48\" and 60\"×60\" recess options",
+      '48"×48" and 60"×60" recess options',
     ],
     specs: [
-      { label: "Recess Sizes", value: "48\"×48\" and 60\"×60\"" },
+      { label: "Recess Sizes", value: '48"×48" and 60"×60"' },
       { label: "Skeleton", value: "1200×1200 mm / 1500×1500 mm" },
-      { label: "Duty", value: "Sludge dewatering" },
-      { label: "Cake", value: "Dry & stackable" },
+      { label: "Chambers", value: "60 / 70 Nos." },
+      { label: "Filtration Area", value: "145.20 – 274.40 sq. m per press" },
+      { label: "Cake Capacity", value: "3480 – 5600 liters per press" },
+      { label: "Operating Pressure", value: "5 kg/cm²" },
     ],
     applications: ["Sand-Wash Sludge", "Quarry Fines", "Mineral Tailings"],
   },
@@ -420,6 +445,58 @@ export const products: Product[] = [
       { label: "Duty", value: "Primary crusher feed + scalping" },
     ],
     applications: ["Primary Crusher Feed", "Quarry", "Mining"],
+  },
+
+  // ============ CONCRETE BATCHING SOLUTIONS ============
+  {
+    slug: "concrete-batch-mix-plant",
+    name: "Concrete Batch Mix Plant",
+    tagline: "Stationary batching plant for consistent ready-mix concrete output.",
+    category: "Concrete Batching Solutions",
+    image: concreteBatchMixPlantAsset,
+    description:
+      "Stationary concrete batching plant for contractors and producers who need reliable, repeatable concrete production without frequent plant relocation. Aggregate and sand feed into feeder bins, then the plant controls weighing, mixing and discharge of ready-mix concrete from the mixing unit.",
+    highlights: [
+      "Twin-shaft mixer configuration for strong, consistent mixing",
+      "PLC control panel for recipe accuracy and mix-time control",
+      "Separate weighing for water, cement and fly ash",
+      "Designed for larger-volume stationary production",
+      "Built for difficult operating conditions and long service life",
+    ],
+    specs: [
+      { label: "Plant Type", value: "Stationary concrete batching" },
+      { label: "Mixer", value: "Twin shaft" },
+      { label: "Output", value: "18 – 75 cu. m/hr" },
+      { label: "Control", value: "PLC recipe control" },
+      { label: "Weighing", value: "Independent electronic load cells" },
+    ],
+    applications: ["Ready Mix Concrete", "Roads & Buildings", "Infrastructure", "Aggregate"],
+  },
+
+  // ============ ASPHALT DRUM MIX PLANT ============
+  {
+    slug: "asphalt-drum-mix-plant",
+    name: "Asphalt Drum Mix Plant",
+    tagline: "Continuous hot-mix asphalt production for road construction projects.",
+    category: "Asphalt Drum Mix Plant",
+    image: asphaltDrumMixPlantAsset,
+    description:
+      "Continuous asphalt drum mix plant for heating aggregates and homogeneously mixing bitumen and filler inside the drum. Hot mix asphalt is discharged continuously into trucks or storage, making it a practical fit for road construction, maintenance and infrastructure work.",
+    highlights: [
+      "Continuous drum mixing for steady hot-mix output",
+      "Electric controls, storage tank and automated plant operation",
+      "Low-maintenance cradle-type drum drive",
+      "High-pressure dual-stage fully automatic burner",
+      "Rugged structure suited to rough operating conditions",
+    ],
+    specs: [
+      { label: "Plant Type", value: "Continuous asphalt drum mix" },
+      { label: "Capacity", value: "20 – 150 TPH" },
+      { label: "Higher Output", value: "150+ TPH on request" },
+      { label: "Burner", value: "Diesel, 100 – 1100 lph / 13 MW" },
+      { label: "Duty", value: "Hot mix asphalt production" },
+    ],
+    applications: ["Road Construction", "Hot Mix Asphalt", "Infrastructure", "Maintenance"],
   },
 ];
 
